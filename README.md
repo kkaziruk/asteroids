@@ -2,7 +2,7 @@
 
 # Asteroids
 
-The arcade classic in Python and Pygame. Fly, turn, shoot, and split big rocks into faster small ones.
+The arcade game Asteroids, written in Python and Pygame.
 
 ![Gameplay](docs/gameplay.gif)
 
