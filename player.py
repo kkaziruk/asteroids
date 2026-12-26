@@ -25,6 +25,8 @@ class Player(CircleShape):
         self.rotation += PLAYER_TURN_SPEED * dt
 
     def update(self, dt):
+        # The cooldown runs whether or not the trigger is held.
+        self.timer = max(0, self.timer - dt)
         keys = pygame.key.get_pressed()
         if keys[pygame.K_a]:
             self.rotate(-dt)
@@ -33,12 +35,16 @@ class Player(CircleShape):
         if keys[pygame.K_w]:
             self.move(dt)
         if keys[pygame.K_s]:
-            self.move(dt)
-        if keys[pygame.K_SPACE]:
-            self.timer -= dt
-            if self.timer <= 0:
-                self.shoot()
-    
+            self.move(-dt)
+        if keys[pygame.K_SPACE] and self.timer <= 0:
+            self.shoot()
+        self.wrap()
+
+    def wrap(self):
+        # Leaving one edge of the screen brings the ship back on the opposite edge.
+        self.position.x %= SCREEN_WIDTH
+        self.position.y %= SCREEN_HEIGHT
+
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt

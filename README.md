@@ -1,44 +1,38 @@
-# 🪐 Asteroid Game
+# Asteroids
 
-A minimalist remake of the classic *Asteroids* arcade game — built in **Python** with **Pygame**.
+The arcade classic in Python and Pygame. Fly, turn, shoot, and split big rocks into faster small ones.
 
-Fly, dodge, and blast your way through space as asteroids break apart and multiply.  
-Made to explore game loops, collisions, and delta-time movement.
+![Gameplay](docs/gameplay.gif)
 
----
+Started as a guided project on [Boot.dev](https://www.boot.dev), then extended with scoring, a background, screen wrap, reverse thrust and tests.
 
-## ⚙️ Tech
-- **Python 3.10+**
-- **Pygame**
+## Play
 
----
-
-## ▶️ Run It
 ```bash
-git clone https://github.com/kkaziruk/asteroid-game.git
-cd asteroid-game
-pip install pygame
+pip install -r requirements.txt
 python main.py
-A,W,S,D keys to move. Spacebar to shoot. Don’t die.
 ```
----
 
-## 📁 Structure
+| Key | Action |
+|---|---|
+| `W` / `S` | Forward / reverse |
+| `A` / `D` | Turn |
+| `Space` | Shoot |
+
+Large rocks score 10, medium 5, small 2. One hit ends the game.
+
+## How it works
+
+- **Frame-rate independent.** Every speed is in pixels per second and multiplied by the time since the last frame, so the game plays the same on any machine.
+- **One class for everything that moves.** The ship, shots and asteroids extend `CircleShape`, which handles position, velocity, collision and leaving the screen.
+- **Sprite groups as the wiring.** Each class declares the groups it belongs to, and the main loop updates and draws groups without knowing what is in them.
+- **Splitting.** A hit asteroid becomes two smaller ones, turned 20 to 50 degrees apart from its path and 20% faster.
+- **Cleanup.** Shots and asteroids are removed once they are fully off screen, so a long game does not slow down.
+
+## Test
+
 ```bash
-main.py
-asteroid.py
-asteroidfield.py
-player.py
-circleshape.py
-constants.py
+python -m unittest
 ```
----
 
-## 🚧 Future Ideas
-- **Lives**
-- **Explosions & particle effects**
-- **Menu screen & sound**
-
----
-
-Built by Zack Kazirukanyo 🚀
+The tests run without a display and cover movement, wrapping, fire rate, cleanup and splitting.

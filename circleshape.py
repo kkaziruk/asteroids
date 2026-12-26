@@ -1,4 +1,5 @@
 import pygame
+from constants import ASTEROID_MAX_RADIUS, SCREEN_HEIGHT, SCREEN_WIDTH
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
@@ -20,6 +21,15 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt):
         # sub-classes must override
         pass
+
+    def remove_if_off_screen(self):
+        # Asteroids of every size spawn ASTEROID_MAX_RADIUS outside the screen.
+        margin = ASTEROID_MAX_RADIUS + self.radius
+        if not (
+            -margin <= self.position.x <= SCREEN_WIDTH + margin
+            and -margin <= self.position.y <= SCREEN_HEIGHT + margin
+        ):
+            self.kill()
 
     def collision(self, other):
         if self.position.distance_to(other.position) <= self.radius + other.radius:
