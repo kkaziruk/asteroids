@@ -1,8 +1,8 @@
-![Asteroids, the arcade game in Python](docs/header.png)
+![Asteroids: my version of the arcade game](docs/header.png)
 
 # Asteroids
 
-The arcade game Asteroids, written in Python and Pygame.
+This is my version of Asteroids, in Python. You fly, shoot, and split big rocks into smaller, faster ones.
 
 ![Gameplay](docs/gameplay.gif)
 
