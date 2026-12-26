@@ -1,3 +1,5 @@
+![Asteroids, the arcade game in Python](docs/header.png)
+
 # Asteroids
 
 The arcade classic in Python and Pygame. Fly, turn, shoot, and split big rocks into faster small ones.
